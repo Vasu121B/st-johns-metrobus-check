@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="360" font-family="sans-serif">
+<rect width="100%" height="100%" fill="white"/>
+<text x="40" y="32" font-size="19" font-weight="bold">Metrobus trips by service day — Sunday is 42.6% of a weekday</text>
+<rect x="50" y="50" width="154" height="240" fill="#2563eb"/>
+<text x="127" y="44" font-size="12" text-anchor="middle">861</text>
+<text x="127" y="312" font-size="11" text-anchor="middle" transform="rotate(-28 127 312)">Weekday</text>
+<rect x="277" y="128" width="154" height="162" fill="#2563eb"/>
+<text x="354" y="122" font-size="12" text-anchor="middle">580</text>
+<text x="354" y="312" font-size="11" text-anchor="middle" transform="rotate(-28 354 312)">Saturday</text>
+<rect x="503" y="188" width="154" height="102" fill="#2563eb"/>
+<text x="580" y="182" font-size="12" text-anchor="middle">367</text>
+<text x="580" y="312" font-size="11" text-anchor="middle" transform="rotate(-28 580 312)">Sunday</text>
+</svg>
