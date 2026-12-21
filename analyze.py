@@ -119,21 +119,25 @@ def check_feed(feed, con):
     """Counts must agree before any finding is trusted."""
     trips = len(feed["trips"])
     sql_total = con.execute("SELECT COUNT(*) FROM trips").fetchone()[0]
-    assert sql_total == trips, (sql_total, trips)
+    if sql_total != trips:
+        raise ValueError(f"SQL trip total {sql_total} != {trips}")
     by_day = con.execute(
         "SELECT SUM(trips) FROM (SELECT COUNT(*) AS trips FROM trips "
         "GROUP BY service_day)").fetchone()[0]
-    assert by_day == trips, (by_day, trips)
+    if by_day != trips:
+        raise ValueError(f"trips by day {by_day} != {trips}")
     no_stops = con.execute(
         "SELECT COUNT(*) FROM trips t WHERE NOT EXISTS "
         "(SELECT 1 FROM stop_times s WHERE s.trip_id = t.trip_id)"
     ).fetchone()[0]
-    assert no_stops == 0, no_stops
+    if no_stops:
+        raise ValueError(f"{no_stops} trips have no stop times")
     bad_stops = con.execute(
         "SELECT COUNT(*) FROM stop_times s WHERE NOT EXISTS "
         "(SELECT 1 FROM stops WHERE stops.stop_id = s.stop_id)"
     ).fetchone()[0]
-    assert bad_stops == 0, bad_stops
+    if bad_stops:
+        raise ValueError(f"{bad_stops} stop times point at unknown stops")
     return trips
 
 
